@@ -1855,6 +1855,40 @@ html:not(.lg-on) main{padding-top:calc(12px + 58px + 18px + var(--safe-t))}
   .kpi b{font-size:clamp(16px,5vw,20px)}
   .dash-two{grid-template-columns:1fr}
 }
+
+/* ===================== COMANDI, CAMPANELLA, NOVITÀ (29/11) ===================== */
+.gs-it kbd,.kb kbd{flex:none;font:600 10.5px/1 Inter,system-ui;color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:3px 6px;min-width:20px;text-align:center}
+@media (hover:none){.gs-it kbd{display:none}}
+.gs-tip{margin:10px 10px 6px;font-size:12px;line-height:1.5;color:var(--faint)}
+.gs-tip b{color:var(--accent)}.gs-tip i{font-style:normal;color:var(--muted)}
+.gs-cmd .gs-ic svg{width:17px;height:17px}
+.bell-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);margin-right:8px;transition:color .2s,transform .2s var(--spring)}
+.bell-btn svg{width:18px;height:18px}
+.bell-btn:active{transform:scale(.94)}
+.bell-btn.has{color:var(--text)}
+.bell-btn b{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--accent);color:#fff;font:700 10px/17px Inter,system-ui;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.ib-h{display:flex;align-items:center;gap:12px;padding:14px 14px 10px}
+.ib-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ib-t b{font-size:15px;font-weight:700}
+.pres{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--faint)}
+.pres i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(52,199,123,.18)}
+.pres.on{color:var(--ok)}
+.ib-f{display:flex;align-items:center;gap:8px;padding:0 14px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ib-f .link-btn{margin-left:auto}
+.chipb{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12.5px;font-weight:600}
+.chipb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ib-it{align-items:flex-start}
+.ib-it b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:500;color:var(--muted)}
+.ib-it.unread b{font-weight:650;color:var(--text)}
+.ib-dot{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:transparent;border:1.5px solid var(--line)}
+.ib-it.unread .ib-dot{background:var(--accent);border-color:var(--accent)}
+.ib-it.unread .ib-dot.ok{background:var(--ok);border-color:var(--ok)}
+.ib-it.unread .ib-dot.no{background:var(--no);border-color:var(--no)}
+.ib-me{flex:none;align-self:center;font:700 10px/1 Inter,system-ui;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:4px 7px}
+#inbox .gs-res{max-height:min(62vh,560px);overflow:auto;padding:6px 8px 10px}
+.kb h5{margin:14px 0 6px;font:700 11px/1 Inter,system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.kb-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kb-keys{display:inline-flex;align-items:center;gap:5px}.kb-keys i{font-style:normal;font-size:11px;color:var(--faint)}
 </style>
 </head>
 <body data-theme="scuro">
@@ -6916,6 +6950,233 @@ function runImports() {
   window._fbSet('meta/importV1', { at: new Date().toISOString(), by: app.actor || '', source: 'Fogli Valerio 22/11/2026' });
   logActivity('finance', 'import', 'importa', [], 'Dati di Valerio (finanza, magazzino, stampe, omaggi)');
 }
+
+/* ================= COMANDI, SCORCIATOIE, NOVITÀ PER TE, PRESENZA (29/11) =================
+   Idee prese dalle app di riferimento:
+   - Linear / Slack / Notion: una sola barra (⌘K) che trova le cose E fa le azioni
+   - Todoist / Things: scrivi la task in una riga, date e persona capite da sole
+   - Asana / Linear / Slack: una casella "per te" con il pallino dei non letti
+   - Notion / Figma: sapere se l'altro è dentro adesso */
+
+/* ---------- 1. scrivere una task in una riga ---------- */
+var QA_DAYS = ['domenica', 'lunedi', 'martedi', 'mercoledi', 'giovedi', 'venerdi', 'sabato'];
+var QA_MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+function parseQuick(raw) {
+  var s = ' ' + String(raw || '').replace(/^\s*\+\s*/, '') + ' ', out = { owner: app.actor || 'basket', priority: 'media', dueDate: '', chips: [] }, td = today(), m;
+  function cut(re) { var r = s.match(re); if (r) s = s.replace(re, ' '); return r; }
+  if ((m = cut(/\s@(gabriele|gabri|gab|valerio|vale|val|basket|tutti)(?=\s)/i))) { var w = m[1].toLowerCase(); out.owner = w.charAt(0) === 'g' ? 'gabriele' : w.charAt(0) === 'v' ? 'valerio' : 'basket'; }
+  if ((m = cut(/\s!(alta|media|bassa)(?=\s)/i))) out.priority = m[1].toLowerCase();
+  else if (cut(/\s(!{1,3}|urgente)(?=\s)/i)) out.priority = 'alta';
+  var n = norm(s);
+  function cutN(re) { var r = n.match(re); if (!r) return null; s = s.slice(0, r.index) + ' ' + s.slice(r.index + r[0].length); n = norm(s); return r; }
+  if (cutN(/\sdopodomani(?=\s)/)) out.dueDate = plusDays(td, 2);
+  else if (cutN(/\sdomani(?=\s)/)) out.dueDate = plusDays(td, 1);
+  else if (cutN(/\s(oggi|stasera)(?=\s)/)) out.dueDate = td;
+  else if ((m = cutN(/\s(tra|fra) (\d{1,2}) (giorni|giorno|settimane|settimana)(?=\s)/))) out.dueDate = plusDays(td, (+m[2]) * (m[3].charAt(0) === 's' ? 7 : 1));
+  else if (cutN(/\s(la )?(settimana prossima|prossima settimana)(?=\s)/)) out.dueDate = plusDays(td, 7);
+  else if (cutN(/\s(a |entro )?fine mese(?=\s)/)) { var e = new Date(); out.dueDate = isoDay(new Date(e.getFullYear(), e.getMonth() + 1, 0)); }
+  else if ((m = cutN(/\s(entro |il |per )?(\d{1,2})[\/.\-](\d{1,2})([\/.\-](\d{2,4}))?(?=\s)/))) out.dueDate = quickDate(+m[2], +m[3] - 1, m[5]);
+  else if ((m = cutN(new RegExp('\\s(entro |il |per )?(\\d{1,2}) (' + QA_MONTHS.join('|') + ')(?=\\s)')))) out.dueDate = quickDate(+m[2], QA_MONTHS.indexOf(m[3]));
+  else if ((m = cutN(new RegExp('\\s(entro |per )?(' + QA_DAYS.join('|') + ')(?=\\s)')))) { var want = QA_DAYS.indexOf(m[2]), cur = new Date().getDay(), add = (want - cur + 7) % 7 || 7; out.dueDate = plusDays(td, add); }
+  out.title = s.replace(/\s+/g, ' ').trim(); if (out.title) out.title = out.title.charAt(0).toUpperCase() + out.title.slice(1);
+  out.chips.push(PEOPLE[out.owner] || 'Basket');
+  if (out.dueDate) out.chips.push(out.dueDate === td ? 'Oggi' : out.dueDate === plusDays(td, 1) ? 'Domani' : niceDate(out.dueDate));
+  if (out.priority !== 'media') out.chips.push('Priorità ' + out.priority);
+  return out;
+}
+function quickDate(day, month, year) {
+  var now = new Date(), y = year ? (+year < 100 ? 2000 + (+year) : +year) : now.getFullYear();
+  if (month < 0 || month > 11 || day < 1 || day > 31) return '';
+  var d = new Date(y, month, day, 12); if (!year && isoDay(d) < today()) d = new Date(y + 1, month, day, 12);
+  return isoDay(d);
+}
+function quickCreate(raw) {
+  var q = parseQuick(raw); if (!q.title) return;
+  var rec = { title: q.title, type: 'normale', owner: q.owner, priority: q.priority, status: 'da_fare', dueDate: q.dueDate, repeat: '', waitingFor: '', link: { type: 'general', id: '' }, notes: '', subs: [], createdAt: new Date().toISOString(), createdBy: app.actor };
+  var p = window._fbPush('tasks', rec);
+  logActivity('task', (p && p.key) || '', 'crea', [], rec.title);
+  Sfx.play('save'); toast('Task creata · ' + q.chips.join(' · '), 'ok');
+}
+
+/* ---------- 2. comandi dentro la ricerca ---------- */
+var GO_KEYS = [['h', 'home', 'Home'], ['t', 'task', 'Task'], ['c', 'catalogo', 'Catalogo'], ['n', 'canali', 'Canali'], ['u', 'uscite', 'Uscite'], ['i', 'idee', 'Idee'], ['f', 'finanze', 'Finanze'], ['m', 'magazzino', 'Magazzino'], ['d', 'dashboard', 'Dashboard'], ['l', 'cronologia', 'Cronologia']];
+function setTheme(v) { app.theme = v; lsSet('hq-theme', v); applyTheme(); toast('Tema ' + v, 'ok'); }
+var COMMANDS = [
+  { id: 'task', t: 'Nuova task', s: 'Assegnata a te, la sposti dopo', k: 'C', ic: 'task', top: 1, run: function () { openTask(null, { owner: app.actor }); } },
+  { id: 'entry', t: 'Nuovo movimento', s: 'Spesa, incasso, prelievo', ic: 'euro', top: 1, run: function () { openEntry(null, ''); } },
+  { id: 'idea', t: 'Nuova idea', s: 'Un post-it sulla lavagna', ic: 'bulb', top: 1, run: function () { openIdea(null, {}); } },
+  { id: 'print', t: 'Nuova grafica da stampare', s: 'Magazzino · Stampe', ic: 'box', run: function () { go('magazzino'); setTimeout(function () { openPrint(null); }, 120); } },
+  { id: 'release', t: 'Nuova uscita', s: 'Calendario dei lanci', ic: 'rel', run: function () { openRelease(null); } },
+  { id: 'inbox', t: 'Novità per te', s: 'Cosa ha fatto l’altro', k: 'G poi N…', ic: 'hist', top: 1, run: function () { openInbox(); } },
+  { id: 'keys', t: 'Scorciatoie da tastiera', s: 'Tutti i tasti rapidi', k: '?', ic: 'gear', top: 1, desk: 1, run: function () { openShortcuts(); } },
+  { id: 'settings', t: 'Impostazioni', s: 'Tema, suoni, avvio', ic: 'gear', run: function () { openSettings(); } },
+  { id: 'th-scuro', t: 'Tema scuro', s: 'Aspetto', ic: 'gear', run: function () { setTheme('scuro'); } },
+  { id: 'th-chiaro', t: 'Tema chiaro', s: 'Aspetto', ic: 'gear', run: function () { setTheme('chiaro'); } },
+  { id: 'th-notte', t: 'Tema notte', s: 'Aspetto', ic: 'gear', run: function () { setTheme('notte'); } }
+];
+COMMANDS[5].k = '';
+function cmdRow(c) {
+  return '<button type="button" class="gs-it gs-cmd" data-cmd="' + c.id + '"' + (c.q ? ' data-q="' + esc(c.q) + '"' : '') + '><i class="gs-ic">' + (I[c.ic] || I.arrow) + '</i><span><b>' + esc(c.t) + '</b><small>' + esc(c.s || '') + '</small></span>' + (c.k ? '<kbd>' + esc(c.k) + '</kbd>' : '') + '</button>';
+}
+function cmdMatches(q) {
+  var terms = norm(q).trim().split(/\s+/);
+  return COMMANDS.filter(function (c) { var s = norm(c.t + ' ' + (c.s || '')); return terms.every(function (t) { return s.indexOf(t) >= 0; }); });
+}
+function quickRow(q) {
+  var p = parseQuick(q); if (!p.title || p.title.length < 2) return '';
+  return cmdRow({ id: 'quick', q: q, t: 'Crea task: ' + p.title, s: p.chips.join(' · '), ic: 'plus', k: '↵' });
+}
+var _searchHint = searchHint, _searchResults = searchResults, _searchAll = searchAll;
+searchHint = function (recent) {
+  var wide = window.matchMedia && matchMedia('(min-width:900px)').matches;
+  var rows = COMMANDS.filter(function (c) { return c.top && (wide || !c.desk); }).map(cmdRow).join('');
+  var rec = recent && recent.length ? _searchHint(recent) : '';
+  return '<h5>Azioni</h5>' + rows + rec + '<p class="gs-tip">Scrivi <b>+</b> e la task in una riga: <i>+ stampare Blitzle domani @valerio !alta</i></p>';
+};
+searchAll = function (q) {
+  var plus = /^\s*\+/.test(q), groups = plus ? [] : _searchAll(q);
+  groups._q = q; groups._plus = plus; return groups;
+};
+searchResults = function (groups) {
+  var q = groups._q || '', plus = groups._plus, cm = plus ? [] : cmdMatches(q), qr = q.replace(/^\s*\+\s*/, '').trim().length >= 2 ? quickRow(q) : '';
+  var head = '';
+  if (plus) return qr ? '<h5>Nuova task</h5>' + qr + '<p class="gs-tip">Capisce: oggi, domani, lunedì, tra 3 giorni, 12/12, fine mese · @valerio @gabriele @basket · !alta !bassa</p>' : '<div class="gs-hint"><p>Scrivi il titolo. Puoi aggiungere quando (domani, venerdì, 12/12), per chi (@valerio) e la priorità (!alta).</p></div>';
+  if (cm.length) head = '<h5>Azioni</h5>' + cm.slice(0, 4).map(cmdRow).join('');
+  var body = groups.length ? _searchResults(groups) : '';
+  if (!groups.length && !cm.length) return (qr ? '<h5>Non c’è ancora</h5>' + qr : _searchResults(groups));
+  return head + body + (qr ? '<h5>Oppure</h5>' + qr : '');
+};
+document.addEventListener('click', function (e) {
+  var it = e.target.closest && e.target.closest('.gs-cmd'); if (!it) return;
+  e.stopPropagation(); e.preventDefault();
+  var id = it.getAttribute('data-cmd'), q = it.getAttribute('data-q');
+  closeSearch();
+  if (id === 'quick') return quickCreate(q);
+  var c = COMMANDS.filter(function (x) { return x.id === id; })[0]; if (c) setTimeout(c.run, 60);
+}, true);
+
+/* ---------- 3. scorciatoie ---------- */
+var gWait = 0;
+function overlayOpen() { return !!(document.getElementById('back') || document.getElementById('gsearch') || document.getElementById('inbox') || document.querySelector('.pop')); }
+document.addEventListener('keydown', function (e) {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  var t = e.target; if (t && t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
+  if (e.key === 'Escape' && document.getElementById('inbox')) return closeInbox();
+  if (overlayOpen() || !app.actor) return;
+  var k = (e.key || '').toLowerCase();
+  if (gWait && Date.now() - gWait < 1300) {
+    gWait = 0; var hit = GO_KEYS.filter(function (g) { return g[0] === k; })[0];
+    if (hit) { e.preventDefault(); go(hit[1]); return; }
+  }
+  if (k === 'g') { gWait = Date.now(); return; }
+  if (k === 'c') { e.preventDefault(); openTask(null, { owner: app.actor }); }
+  else if (k === 'n') { e.preventDefault(); openInbox(); }
+  else if (e.key === '?') { e.preventDefault(); openShortcuts(); }
+});
+function openShortcuts() {
+  function row(k, l) { return '<div class="kb-row"><span>' + esc(l) + '</span><span class="kb-keys">' + k.split(' ').map(function (x) { return x === 'poi' ? '<i>poi</i>' : '<kbd>' + esc(x) + '</kbd>'; }).join('') + '</span></div>'; }
+  var body = '<div class="kb"><h5>Ovunque</h5>' + row('⌘ K', 'Cerca e comandi') + row('/', 'Cerca') + row('C', 'Nuova task') + row('N', 'Novità per te') + row('?', 'Questo elenco') + row('Esc', 'Chiudi') +
+    '<h5>Vai a</h5>' + GO_KEYS.map(function (g) { return row('G poi ' + g[0].toUpperCase(), g[2]); }).join('') +
+    '<h5>Mouse</h5>' + row('Tasto-destro', 'Menu rapido su task, carte, contenuti') + '</div>';
+  openSheet({ title: 'Scorciatoie', sub: 'Da tastiera fai tutto senza cercare i pulsanti.', body: body, noActions: true });
+}
+
+/* ---------- 4. novità per te ---------- */
+function otherOf(me) { return me === 'gabriele' ? 'valerio' : 'gabriele'; }
+function inboxReadAt() {
+  var remote = (obj('meta/inboxRead') || {})[app.actor] || '', local = lsGet('hq-inbox-read-' + app.actor, '');
+  var floor = new Date(Date.now() - 7 * 864e5).toISOString(), r = remote > local ? remote : local;
+  return r > floor ? r : floor;
+}
+function inboxList() {
+  var floor = new Date(Date.now() - 30 * 864e5).toISOString();
+  return vals('activity').filter(function (a) { return a.actor && a.actor !== app.actor && a.at > floor; }).sort(function (a, b) { return a.at < b.at ? 1 : -1; });
+}
+function inboxMine(a) {
+  if (a.entity !== 'task') return false;
+  var t = obj('tasks/' + a.entityId); if (!t) return false;
+  return (t.owner || 'basket') === app.actor || String(t.waitingFor || '').indexOf(app.actor) === 0 || t.createdBy === app.actor;
+}
+function inboxUnread() { if (!app.actor) return 0; var r = inboxReadAt(); return inboxList().filter(function (a) { return a.at > r; }).length; }
+function presenceLine(p) {
+  var pr = (obj('presence') || {})[p]; if (!pr || !pr.at) return '';
+  var min = Math.round((Date.now() - new Date(pr.at).getTime()) / 60000);
+  if (min <= 6) return '<span class="pres on"><i></i>dentro adesso</span>';
+  return '<span class="pres">visto ' + (min < 60 ? min + ' min fa' : min < 1440 ? Math.round(min / 60) + ' h fa' : niceStamp(pr.at)) + '</span>';
+}
+var inboxF = 'tutto';
+function inboxBody() {
+  var r = inboxReadAt(), all = inboxList(), list = inboxF === 'mie' ? all.filter(inboxMine) : all, td = today(), last = '';
+  if (!list.length) return '<div class="gs-hint"><p>' + (inboxF === 'mie' ? 'Niente che tocchi le tue task.' : 'Nessuna novità negli ultimi 30 giorni.') + '</p></div>';
+  return list.slice(0, 60).map(function (a) {
+    var day = a.at.slice(0, 10), lab = day === td ? 'Oggi' : day === plusDays(td, -1) ? 'Ieri' : niceDate(day), h = '';
+    if (lab !== last) { h = '<h5>' + lab + '</h5>'; last = lab; }
+    var d = new Date(a.at), hh = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    var kind = a.action === 'completa' || a.action === 'pronto' ? 'ok' : a.action === 'elimina' ? 'no' : '';
+    return h + '<button type="button" class="gs-it ib-it' + (a.at > r ? ' unread' : '') + '" data-ib-e="' + esc(a.entity) + '" data-ib-id="' + esc(a.entityId || '') + '"><i class="ib-dot ' + kind + '"></i><span><b>' + esc(a.summary || a.action) + '</b><small>' + esc(ibVerb(a)) + ' · ' + hh + '</small></span>' + (inboxMine(a) ? '<em class="ib-me">tua</em>' : '') + '</button>';
+  }).join('');
+}
+function ibVerb(a) {
+  var e = { task: 'Task', post: 'Contenuto', idea: 'Idea', release: 'Uscita', format: 'Fase prodotto', bundle: 'Bundle', card: 'Carta', finance: 'Finanze', stock: 'Magazzino', gift: 'Omaggio', channel: 'Canale', dash: 'Dashboard', config: 'Impostazioni', profile: 'Profilo', bulk: 'Più elementi' }[a.entity] || 'Modifica';
+  var v = { crea: 'creata', completa: 'chiusa', modifica: 'modificata', elimina: 'eliminata', riapri: 'riaperta', sposta: 'spostata', pubblica: 'pubblicata', pronto: 'pronta', importa: 'importata' }[a.action] || a.action || '';
+  return e + (v ? ' ' + v : '');
+}
+function openInbox() {
+  if (document.getElementById('inbox') || !app.actor) return;
+  var ot = otherOf(app.actor), n = inboxUnread();
+  var html = '<div class="gsearch" id="inbox"><div class="gs-box"><div class="ib-h">' + avatar(ot, 34) + '<div class="ib-t"><b>Novità da ' + esc(firstName(ot)) + '</b>' + (presenceLine(ot) || '<span class="pres">' + (n ? n + ' da leggere' : 'tutto letto') + '</span>') + '</div><button type="button" class="btn icon" data-ib="close" aria-label="Chiudi">×</button></div>' +
+    '<div class="ib-f"><button type="button" class="chipb' + (inboxF === 'tutto' ? ' on' : '') + '" data-ib-f="tutto">Tutto</button><button type="button" class="chipb' + (inboxF === 'mie' ? ' on' : '') + '" data-ib-f="mie">Sulle mie task</button><button type="button" class="link-btn" data-ib="log">Cronologia completa</button></div>' +
+    '<div class="gs-res" id="ib-res">' + inboxBody() + '</div></div></div>';
+  document.body.insertAdjacentHTML('beforeend', html);
+  var el = document.getElementById('inbox'); requestAnimationFrame(function () { el.classList.add('in'); }); Sfx.play('open');
+  el.addEventListener('click', function (e) {
+    if (e.target === el || e.target.closest('[data-ib=close]')) return closeInbox();
+    if (e.target.closest('[data-ib=log]')) { closeInbox(); return go('cronologia'); }
+    var f = e.target.closest('[data-ib-f]');
+    if (f) { inboxF = f.getAttribute('data-ib-f'); el.querySelectorAll('[data-ib-f]').forEach(function (b) { b.classList.toggle('on', b === f); }); document.getElementById('ib-res').innerHTML = inboxBody(); return; }
+    var it = e.target.closest('.ib-it'); if (!it) return;
+    var en = it.getAttribute('data-ib-e'), id = it.getAttribute('data-ib-id');
+    closeInbox();
+    setTimeout(function () {
+      if (en === 'task' && obj('tasks/' + id)) openTask(id);
+      else if (en === 'idea' && id) openIdea(id);
+      else if (en === 'release' && obj('releases/' + id)) go('uscita-' + id);
+      else if (en === 'card' && obj('cards/' + id)) go('carta-' + id);
+      else if (en === 'finance') go('finanze');
+      else if (en === 'stock' || en === 'gift') go('magazzino');
+      else if (en === 'post' || en === 'channel') go('canali');
+      else go('cronologia');
+    }, 120);
+  });
+}
+function closeInbox() {
+  var el = document.getElementById('inbox'); if (!el) return;
+  var now = new Date().toISOString(); lsSet('hq-inbox-read-' + app.actor, now);
+  if (window._fbSet && app.live) try { window._fbSet('meta/inboxRead/' + app.actor, now); } catch (e) {}
+  el.classList.remove('in'); setTimeout(function () { el.remove(); updateBell(); }, 180);
+}
+function updateBell() {
+  var who = document.getElementById('who'); if (!who) return;
+  var b = document.getElementById('bell');
+  if (!b) {
+    who.insertAdjacentHTML('beforebegin', '<button class="bell-btn" id="bell" aria-label="Novità per te" title="Novità per te (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><b hidden></b></button>');
+    b = document.getElementById('bell'); b.addEventListener('click', function () { openInbox(); });
+    if (document.documentElement.classList.contains('lg-on')) b.setAttribute('glass', '');
+    GO_KEYS.forEach(function (g) { var sb = document.querySelector('.side-nav [data-v="' + g[1] + '"]'); if (sb) sb.title = g[2] + ' · G poi ' + g[0].toUpperCase(); });
+  }
+  var n = inboxUnread(), badge = b.querySelector('b');
+  badge.hidden = !n; badge.textContent = n > 9 ? '9+' : n; b.classList.toggle('has', !!n);
+}
+var _renderCmd = render;
+render = function (first) { _renderCmd(first); try { updateBell(); } catch (e) {} };
+
+/* ---------- 5. presenza ---------- */
+function beatPresence() {
+  if (!app.actor || !app.live || !window._fbSet || document.visibilityState !== 'visible') return;
+  try { window._fbSet('presence/' + app.actor, { at: new Date().toISOString() }); } catch (e) {}
+}
+setTimeout(beatPresence, 4000); setInterval(beatPresence, 240000);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') beatPresence(); });
 
 </script>
 </body>
