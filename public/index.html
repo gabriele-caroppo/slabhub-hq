@@ -1889,6 +1889,60 @@ html:not(.lg-on) main{padding-top:calc(12px + 58px + 18px + var(--safe-t))}
 .kb h5{margin:14px 0 6px;font:700 11px/1 Inter,system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .kb-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .kb-keys{display:inline-flex;align-items:center;gap:5px}.kb-keys i{font-style:normal;font-size:11px;color:var(--faint)}
+
+/* ===================== LOTTO 2 (29/11) ===================== */
+/* barra in basso: il + al centro */
+.bnav button[data-nav="add"]{flex:0 0 52px!important;margin:0 6px;background:var(--accent)!important;color:#fff!important;box-shadow:0 6px 18px rgba(26,140,255,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.bnav button[data-nav="add"] svg{width:22px!important;height:22px!important;color:#fff!important}
+[data-theme="chiaro"] .bnav button[data-nav="add"]{color:#fff!important}
+/* pannello laterale su desktop: la lista resta visibile */
+@media (min-width:900px){
+  .back{align-items:stretch!important;justify-content:flex-end!important;background:rgba(2,5,9,.28)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:12px}
+  .sheet{display:flex;flex-direction:column;width:540px;max-width:calc(100vw - 24px);height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none!important;border-radius:28px!important;padding:26px 26px 0;transform:translateX(48px)!important;opacity:.4;transition:transform .42s var(--spring),opacity .22s!important;box-shadow:-30px 0 80px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.05) inset!important}
+  .back.in .sheet{transform:none!important;opacity:1}
+  .sheet>.actions{position:sticky;bottom:0;margin-top:auto;padding:14px 0 20px;background:linear-gradient(180deg,transparent,var(--surface) 26%);z-index:3}
+  .sheet>*:last-child:not(.actions){margin-bottom:26px}
+  [data-theme="chiaro"] .sheet>.actions{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.96) 26%)}
+}
+/* task per quando */
+.wgrp{margin-bottom:10px}
+.wgrp h4{display:flex;align-items:center;gap:8px;margin:14px 2px 8px;font:700 11px/1 var(--sp);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.wgrp h4 span{font:700 10.5px/1 Inter,system-ui;letter-spacing:0;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 7px}
+.wgrp.late h4{color:var(--no)}.wgrp.now h4{color:var(--accent)}
+.wgrp:first-child h4{margin-top:2px}
+/* viste salvate */
+.tviews{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.tv-l{font:700 10.5px/1 var(--sp);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-right:2px}
+.tv{display:inline-flex;align-items:center;height:30px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:600;overflow:hidden}
+.tv>button{height:100%;padding:0 12px;color:inherit;font:inherit}
+.tv.on{border-color:var(--accent);color:var(--text);background:rgba(26,140,255,.12)}
+.tv .tv-x{padding:0 10px 0 2px;color:var(--faint);font-size:15px}
+.tv.add{padding:0 12px;gap:6px;border-style:dashed;color:var(--accent)}
+.tv.add svg{width:13px;height:13px}
+/* commenti */
+.cms .l{margin-bottom:8px}
+.cm-list{display:flex;flex-direction:column;gap:10px;max-height:240px;overflow:auto;margin-bottom:10px}
+.cm{display:flex;gap:10px;align-items:flex-start}
+.cm-b{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 12px}
+.cm.me .cm-b{background:rgba(26,140,255,.1);border-color:rgba(26,140,255,.28)}
+.cm-h{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.cm-h b{font-size:12.5px}.cm-h small{font-size:11px;color:var(--faint)}
+.cm-x{margin-left:auto;color:var(--faint);font-size:15px;line-height:1;padding:0 2px}
+.cm-b p{font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm-b .at{color:var(--accent);font-weight:650}
+.cm-empty{font-size:12.5px;color:var(--faint);line-height:1.5}
+.cm-new{display:flex;gap:8px;align-items:center}
+.cm-new input{flex:1;min-width:0;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:0 14px;font-size:15px}
+.cm-new input:focus{outline:none;border-color:var(--accent)}
+.cmn{display:inline-flex;align-items:center;gap:4px;color:var(--muted)}
+.cmn svg{width:13px;height:13px}
+/* cornice più calma (Linear): la navigazione arretra, il contenuto resta davanti */
+html.lg-on .side[glass]{--glass-tint:rgba(70,110,175,.16);--glass-frost:.62;--glass-shadow:.38}
+.side-nav button:not(.on):not([aria-current]){opacity:.82}
+.side-nav button:hover{opacity:1}
+.side-sub button svg{opacity:.7}
+@media (min-width:900px){:root{--line:rgba(255,255,255,.09)}[data-theme="chiaro"]{--line:rgba(10,17,27,.09)}}
+.sheet .f.cms{margin-top:20px}
 </style>
 </head>
 <body data-theme="scuro">
@@ -3479,14 +3533,14 @@ function whoHtml() {
   var pr = person(app.actor);
   return '<button class="me-btn" data-act="me-menu" aria-label="Profilo di ' + esc(pr.name) + '"><span class="full">' + esc(pr.name) + '</span>' + avatar(app.actor, 34) + '</button>';
 }
-function navCur() { return app.view === 'card' || app.view === 'bundle' ? 'catalog' : app.view === 'channel' ? 'channels' : (app.view === 'releases' || app.view === 'release' || app.view === 'finance' || app.view === 'log' || app.view === 'ideas' || app.view === 'dash' || app.view === 'stock') ? 'more' : app.view; }
-var NAV_ITEMS = [['home', 'home', 'Home'], ['tasks', 'task', 'Task'], ['catalog', 'catalogo', 'Catalogo'], ['channels', 'canali', 'Canali'], ['more', '', 'Altro']];
+function navCur() { return app.view === 'card' || app.view === 'bundle' ? 'catalog' : (app.view === 'channel' || app.view === 'channels' || app.view === 'releases' || app.view === 'release' || app.view === 'finance' || app.view === 'log' || app.view === 'ideas' || app.view === 'dash' || app.view === 'stock') ? 'more' : app.view; }
+var NAV_ITEMS = [['home', 'home', 'Home'], ['tasks', 'task', 'Task'], ['add', '', 'Crea'], ['catalog', 'catalogo', 'Catalogo'], ['more', '', 'Altro']];
 function updateNav() {
   var nav = document.getElementById('bnav'); if (!nav) return;
   if (!nav.querySelector('.goo')) {
-    var ic = { home: I.home, tasks: I.task, catalog: I.cat, channels: I.ch, more: I.more };
+    var ic = { home: I.home, tasks: I.task, catalog: I.cat, channels: I.ch, more: I.more, add: I.plus };
     nav.innerHTML = '<div class="goo" aria-hidden="true"><i class="blob a"></i><i class="blob b"></i></div><span class="gloss" aria-hidden="true"></span>' +
-      NAV_ITEMS.map(function (i) { return '<button data-nav="' + i[0] + '" data-act="' + (i[0] === 'more' ? 'more' : 'go') + '" data-v="' + i[1] + '" aria-label="' + i[2] + '" title="' + i[2] + '">' + ic[i[0]] + '</button>'; }).join('');
+      NAV_ITEMS.map(function (i) { return '<button data-nav="' + i[0] + '" data-act="' + (i[0] === 'more' ? 'more' : i[0] === 'add' ? 'create' : 'go') + '" data-v="' + i[1] + '" aria-label="' + i[2] + '" title="' + i[2] + '">' + ic[i[0]] + '</button>'; }).join('');
   }
   var cur = navCur();
   nav.querySelectorAll('button[data-nav]').forEach(function (b) { var on = b.getAttribute('data-nav') === cur; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
@@ -3654,20 +3708,21 @@ function viewTasks() {
   var chips = TASK_FOCUS.map(function (x) { return '<button class="fbtn' + (st.focus === x[0] ? ' on' : '') + '" data-act="t-focus" data-v="' + x[0] + '">' + x[1] + '<span class="n">' + all.filter(x[2]).length + '</span></button>'; }).join('');
   var whoOpts = [['mie', 'Mie e Basket'], ['tutti', 'Tutte']];
   var tools = '<div class="toolbar nw"><div class="seg">' + whoOpts.map(function (x) { return '<button class="' + (st.owner === x[0] ? 'on' : '') + '" data-act="t-who" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' + (st.owner !== 'mie' && st.owner !== 'tutti' ? '<span class="chip on">' + esc(PEOPLE[st.owner]) + '</span>' : '') +
-    '<select class="mini-select" data-change="t-sort" aria-label="Ordina">' + opt([['urgenza', 'Urgenza'], ['data', 'Data'], ['responsabile', 'Chi'], ['collegamento', 'Collegamento']], st.sort) + '</select>' +
+    '<select class="mini-select" data-change="t-sort" aria-label="Ordina">' + opt([['urgenza', 'Urgenza'], ['tempo', 'Per quando'], ['data', 'Data'], ['responsabile', 'Chi'], ['collegamento', 'Collegamento']], st.sort) + '</select>' +
     '</div>';
   var selIds = Object.keys(st.sel).filter(function (k) { return st.sel[k] && obj('tasks/' + k); });
-  var rows = list.length ? list.map(function (t) {
+  var rowOf = function (t) {
     var on = !!st.sel[t.id];
     return '<div class="trow"><button class="check' + (on ? ' on' : '') + '" data-act="t-sel" data-v="' + esc(t.id) + '" aria-pressed="' + on + '" aria-label="Seleziona"><i></i></button>' + taskCardHtml(t, { owner: true }) + '</div>';
-  }).join('') : '<div class="empty-note">Nessuna task qui.</div>';
+  };
+  var rows = !list.length ? '<div class="empty-note">Nessuna task qui.</div>' : (st.sort === 'tempo' && typeof whenGroups === 'function') ? whenGroups(list, rowOf) : list.map(rowOf).join('');
   var all2 = list.length ? '<button class="link-btn" data-act="t-selall">' + (selIds.length ? 'Deseleziona' : 'Seleziona tutte') + '</button>' : '';
   var bulk = selIds.length ? '<div class="bulkbar"><b>' + selIds.length + '</b>' +
     '<select class="mini-select" data-change="tb-owner" aria-label="Assegna"><option value="">Assegna a…</option>' + opt(LANES.map(function (l) { return [l, PEOPLE[l]]; })) + '</select>' +
     '<select class="mini-select" data-change="tb-status" aria-label="Stato"><option value="">Stato…</option>' + opt(STATUSES) + '</select>' +
     '<select class="mini-select" data-change="tb-priority" aria-label="Priorità"><option value="">Priorità…</option>' + opt(PRIORITIES) + '</select>' +
     '<button class="pill ghosty" data-act="tb-date">' + I.cal + 'Data</button><button class="pill danger" data-act="tb-del">' + I.trash + 'Elimina</button><button class="pill ghosty" data-act="t-selnone" aria-label="Chiudi">×</button></div>' : '';
-  return intro(st.owner === 'mie' ? 'Tue e nel Basket' : 'Di tutti', 'Task', '', '', plusBtn('new-task', 'basket', 'Nuova task')) + block({ title: 'Riepilogo', count: openTasks().length, body: tasksSummary(), cls: 'first' }) + '<div class="filters" style="margin-top:14px">' + chips + '</div>' + tools +
+  return intro(st.owner === 'mie' ? 'Tue e nel Basket' : 'Di tutti', 'Task', '', '', plusBtn('new-task', 'basket', 'Nuova task')) + block({ title: 'Riepilogo', count: openTasks().length, body: tasksSummary(), cls: 'first' }) + '<div class="filters" style="margin-top:14px">' + chips + '</div>' + tools + (typeof taskViewsHtml === 'function' ? taskViewsHtml() : '') +
     block({ title: 'Lista · ' + fdef[1], count: list.length, right: all2, body: '<div class="list">' + rows + '</div>' }) + bulk;
 }
 
@@ -4511,7 +4566,7 @@ function openPhaseEditor(work) {
 /* ---------- altro / impostazioni ---------- */
 function openMore(anchor) {
   var ex = document.getElementById('pop'); if (ex) { closePop(); return; }
-  var items = [['dashboard', I.chart, 'Dashboard', 'Vendite, visite, contenuti, task'], ['uscite', I.rel, 'Uscite', 'Calendario dei lanci'], ['idee', I.bulb, 'Idee', 'La lavagna con i post-it'], ['finanze', I.euro, 'Finanze 50/50', 'Bilancio, movimenti, soci'], ['magazzino', I.box || I.cat, 'Magazzino', 'Componenti, stampe, omaggi'], ['#phases', I.task, 'Fasi dei prodotti', 'Nomi, sottofasi, collegamenti'], ['cronologia', I.hist, 'Cronologia', 'Modifiche e backup'], ['#settings', I.gear, 'Impostazioni', 'Tema, profilo, database']];
+  var items = [['canali', I.ch, 'Canali', 'Instagram, TikTok, email'], ['dashboard', I.chart, 'Dashboard', 'Vendite, visite, contenuti, task'], ['uscite', I.rel, 'Uscite', 'Calendario dei lanci'], ['idee', I.bulb, 'Idee', 'La lavagna con i post-it'], ['finanze', I.euro, 'Finanze 50/50', 'Bilancio, movimenti, soci'], ['magazzino', I.box || I.cat, 'Magazzino', 'Componenti, stampe, omaggi'], ['#phases', I.task, 'Fasi dei prodotti', 'Nomi, sottofasi, collegamenti'], ['cronologia', I.hist, 'Cronologia', 'Modifiche e backup'], ['#settings', I.gear, 'Impostazioni', 'Tema, profilo, database']];
   var html = '<div class="pop-back" id="pop-back"></div><div class="pop" id="pop" role="menu">' + items.map(function (i) { return '<button role="menuitem" data-pop="' + i[0] + '">' + i[1] + '<span><strong>' + i[2] + '</strong><small>' + i[3] + '</small></span></button>'; }).join('') + '</div>';
   document.body.insertAdjacentHTML('beforeend', html);
   var pop = document.getElementById('pop'), r = anchor.getBoundingClientRect();
@@ -7118,7 +7173,7 @@ function inboxBody() {
 }
 function ibVerb(a) {
   var e = { task: 'Task', post: 'Contenuto', idea: 'Idea', release: 'Uscita', format: 'Fase prodotto', bundle: 'Bundle', card: 'Carta', finance: 'Finanze', stock: 'Magazzino', gift: 'Omaggio', channel: 'Canale', dash: 'Dashboard', config: 'Impostazioni', profile: 'Profilo', bulk: 'Più elementi' }[a.entity] || 'Modifica';
-  var v = { crea: 'creata', completa: 'chiusa', modifica: 'modificata', elimina: 'eliminata', riapri: 'riaperta', sposta: 'spostata', pubblica: 'pubblicata', pronto: 'pronta', importa: 'importata' }[a.action] || a.action || '';
+  var v = { crea: 'creata', completa: 'chiusa', modifica: 'modificata', elimina: 'eliminata', riapri: 'riaperta', sposta: 'spostata', pubblica: 'pubblicata', pronto: 'pronta', importa: 'importata', commenta: 'commentata' }[a.action] || a.action || '';
   return e + (v ? ' ' + v : '');
 }
 function openInbox() {
@@ -7177,6 +7232,130 @@ function beatPresence() {
 }
 setTimeout(beatPresence, 4000); setInterval(beatPresence, 240000);
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') beatPresence(); });
+
+/* ================= LOTTO 2 (29/11): crea, pannello laterale, per quando, viste, commenti ================= */
+
+/* ---------- 6. il "+" al centro della barra: crea qualsiasi cosa ---------- */
+var createMode = false;
+var CREATE_IDS = ['task', 'entry', 'idea', 'print', 'release'];
+function openCreate() {
+  if (document.getElementById('gsearch')) return;
+  createMode = true; openSearch();
+  var inp = document.getElementById('gs-q'); if (inp) inp.placeholder = 'Scrivi una task… domani @valerio';
+}
+var _closeSearchCmd = closeSearch;
+closeSearch = function () { createMode = false; _closeSearchCmd(); };
+var _hintL1 = searchHint;
+searchHint = function (recent) {
+  if (!createMode) return _hintL1(recent);
+  return '<h5>Crea</h5>' + COMMANDS.filter(function (c) { return CREATE_IDS.indexOf(c.id) >= 0; }).map(cmdRow).join('') + '<p class="gs-tip">Oppure scrivi qui sopra la task in una riga e premi Invio: <i>stampare Blitzle domani @valerio !alta</i></p>';
+};
+var _allL1 = searchAll;
+searchAll = function (q) { if (!createMode) return _allL1(q); var g = []; g._q = '+ ' + q; g._plus = true; return g; };
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('[data-act="create"]'); if (!a || document.getElementById('back')) return;
+  openCreate();
+});
+
+/* ---------- 7. pannello laterale su desktop: clic fuori = chiudi e passa oltre ---------- */
+function isWide() { return window.innerWidth >= 900; }
+document.addEventListener('click', function (e) {
+  var back = document.getElementById('back'); if (!back || e.target !== back || !isWide()) return;
+  back.style.pointerEvents = 'none';
+  var under = document.elementFromPoint(e.clientX, e.clientY);
+  back.style.pointerEvents = '';
+  var hit = under && under.closest && under.closest('[data-task],[data-act],[data-side],.gs-btn,#bell');
+  if (!hit) return;
+  e.stopPropagation(); e.preventDefault();
+  closeSheet(true);
+  hit.click(); // subito: closeSheet può avere un render in coda che staccherebbe l'elemento
+}, true);
+
+/* ---------- 8. task "per quando" (Asana, Things) ---------- */
+function whenGroups(list, rowOf) {
+  var td = today(), wk = plusDays(td, 7), g = { late: [], now: [], week: [], later: [], none: [], done: [] };
+  list.forEach(function (t) {
+    if (t.status === 'fatto') g.done.push(t);
+    else if (!t.dueDate) g.none.push(t);
+    else if (t.dueDate < td) g.late.push(t);
+    else if (t.dueDate === td) g.now.push(t);
+    else if (t.dueDate <= wk) g.week.push(t);
+    else g.later.push(t);
+  });
+  var byDate = function (a, b) { return (a.dueDate || '') < (b.dueDate || '') ? -1 : (a.dueDate || '') > (b.dueDate || '') ? 1 : sortUrgency(a, b); };
+  return [['late', 'In ritardo'], ['now', 'Oggi'], ['week', 'Prossimi 7 giorni'], ['later', 'Più avanti'], ['none', 'Senza data'], ['done', 'Fatte']].map(function (x) {
+    var items = g[x[0]]; if (!items.length) return '';
+    items.sort(x[0] === 'none' || x[0] === 'done' ? sortUrgency : byDate);
+    return '<div class="wgrp ' + x[0] + '"><h4>' + x[1] + '<span>' + items.length + '</span></h4>' + items.map(rowOf).join('') + '</div>';
+  }).join('');
+}
+
+/* ---------- 9. viste salvate ---------- */
+function tvKey() { return 'hq-tviews-' + (app.actor || 'x'); }
+function tvList() { try { return JSON.parse(lsGet(tvKey(), '[]')) || []; } catch (e) { return []; } }
+function tvName(v) {
+  var f = (TASK_FOCUS.filter(function (x) { return x[0] === v.focus; })[0] || TASK_FOCUS[0])[1];
+  var w = v.owner === 'mie' ? 'mie' : v.owner === 'tutti' ? 'tutte' : (PEOPLE[v.owner] || '');
+  var s = { urgenza: '', tempo: 'per quando', data: 'per data', responsabile: 'per persona', collegamento: 'per collegamento' }[v.sort] || '';
+  return f + ' · ' + w + (s ? ' · ' + s : '');
+}
+function tvSame(a, b) { return a.focus === b.focus && a.owner === b.owner && a.sort === b.sort; }
+function taskViewsHtml() {
+  var cur = { focus: app.t.focus, owner: app.t.owner, sort: app.t.sort }, list = tvList();
+  var isDef = cur.focus === 'aperte' && cur.owner === 'mie' && cur.sort === 'urgenza', saved = list.some(function (v) { return tvSame(v, cur); });
+  if (!list.length && isDef) return '';
+  return '<div class="tviews"><span class="tv-l">Viste</span>' + list.map(function (v, i) {
+    var on = tvSame(v, cur);
+    return '<span class="tv' + (on ? ' on' : '') + '"><button data-act="tv-go" data-v="' + i + '">' + esc(tvName(v)) + '</button>' + (on ? '<button class="tv-x" data-act="tv-del" data-v="' + i + '" aria-label="Togli vista">×</button>' : '') + '</span>';
+  }).join('') + (!saved && !isDef ? '<button class="tv add" data-act="tv-save">' + I.plus + 'Salva questa vista</button>' : '') + '</div>';
+}
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('[data-act^="tv-"]'); if (!a || document.getElementById('back')) return;
+  var act = a.getAttribute('data-act'), i = +a.getAttribute('data-v'), list = tvList();
+  if (act === 'tv-save') { list.push({ focus: app.t.focus, owner: app.t.owner, sort: app.t.sort }); lsSet(tvKey(), JSON.stringify(list.slice(-6))); Sfx.play('save'); toast('Vista salvata', 'ok'); }
+  else if (act === 'tv-del') { list.splice(i, 1); lsSet(tvKey(), JSON.stringify(list)); }
+  else if (act === 'tv-go' && list[i]) { app.t.focus = list[i].focus; app.t.owner = list[i].owner; app.t.sort = list[i].sort; app.t.sel = {}; }
+  render();
+});
+
+/* ---------- 10. commenti sulle task ---------- */
+function commentsOf(id) { var c = obj('taskComments/' + id) || {}; return Object.keys(c).map(function (k) { var x = c[k]; x.id = k; return x; }).sort(function (a, b) { return a.at < b.at ? -1 : 1; }); }
+function cmText(t) { return esc(t).replace(/@(gabriele|valerio)/gi, '<b class="at">@$1</b>'); }
+function commentsHtml(id) {
+  var list = commentsOf(id);
+  return list.map(function (c) {
+    return '<div class="cm' + (c.by === app.actor ? ' me' : '') + '">' + avatar(c.by, 26) + '<div class="cm-b"><div class="cm-h"><b>' + esc(firstName(c.by)) + '</b><small>' + niceStamp(c.at) + '</small>' + (c.by === app.actor ? '<button type="button" class="cm-x" data-cm-del="' + esc(c.id) + '" aria-label="Elimina commento">×</button>' : '') + '</div><p>' + cmText(c.text) + '</p></div></div>';
+  }).join('') || '<p class="cm-empty">Nessun commento. Scrivi qui invece che su WhatsApp: resta attaccato alla task.</p>';
+}
+function addComment(id, text) {
+  text = String(text || '').trim(); if (!text) return;
+  var t = obj('tasks/' + id) || {};
+  window._fbPush('taskComments/' + id, { by: app.actor, at: new Date().toISOString(), text: text.slice(0, 1000) });
+  logActivity('task', id, 'commenta', [], (t.title || 'Task') + ' — “' + text.slice(0, 80) + (text.length > 80 ? '…' : '') + '”');
+  Sfx.play('save');
+}
+function mountComments(id) {
+  var form = document.getElementById('sheet'); if (!form || form.querySelector('.cms')) return;
+  var actions = form.querySelector('.actions'); if (!actions) return;
+  var ot = firstName(otherOf(app.actor)).toLowerCase();
+  actions.insertAdjacentHTML('beforebegin', '<div class="f cms"><span class="l">Commenti</span><div class="cm-list" id="cm-list">' + commentsHtml(id) + '</div><div class="cm-new"><input type="text" id="cm-in" placeholder="Scrivi a ' + esc(firstName(otherOf(app.actor))) + '… (@' + esc(ot) + ')" autocomplete="off" maxlength="1000"><button type="button" class="btn icon" id="cm-send" aria-label="Invia">' + I.arrow + '</button></div></div>');
+  var inp = form.querySelector('#cm-in'), listEl = form.querySelector('#cm-list');
+  function send() { var v = inp.value; if (!v.trim()) return; addComment(id, v); inp.value = ''; setTimeout(function () { listEl.innerHTML = commentsHtml(id); listEl.scrollTop = listEl.scrollHeight; }, 60); }
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); send(); } });
+  form.querySelector('#cm-send').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); send(); });
+  listEl.addEventListener('click', function (e) { var x = e.target.closest('[data-cm-del]'); if (!x) return; e.preventDefault(); e.stopPropagation(); window._fbRemove('taskComments/' + id + '/' + x.getAttribute('data-cm-del')); setTimeout(function () { listEl.innerHTML = commentsHtml(id); }, 60); });
+}
+var _openTaskCmd = openTask;
+openTask = function (id, preset) { _openTaskCmd(id, preset); if (id && obj('tasks/' + id)) try { mountComments(id); } catch (e) {} };
+var _taskCardCmd = taskCardHtml;
+taskCardHtml = function (t, opts) {
+  var h = _taskCardCmd(t, opts), n = t && t.id ? Object.keys(obj('taskComments/' + t.id) || {}).length : 0;
+  if (!n) return h;
+  var chip = '<span class="cmn" title="' + n + ' commenti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>' + n + '</span>';
+  var i = h.lastIndexOf('<div class="meta">');
+  if (i >= 0) { var j = h.indexOf('</div>', i); return h.slice(0, j) + chip + h.slice(j); }
+  var k = h.lastIndexOf('</button>'); return h.slice(0, k) + '<div class="meta">' + chip + '</div>' + h.slice(k);
+};
 
 </script>
 </body>
