@@ -1562,6 +1562,28 @@ document.addEventListener('toggle',function(ev){var d=ev.target;d&&d.hasAttribut
 })();
 </script>
 
+<style>
+/* ===== Caricamento stile iPhone ===== */
+.ios-sp{display:inline-block;flex:none;overflow:visible}
+.ios-sp line{stroke:currentColor;stroke-width:2.4;stroke-linecap:round;animation:iosSp .9s linear infinite}
+@keyframes iosSp{0%{opacity:1}100%{opacity:.16}}
+.g-load.has-sp{width:34px!important;height:34px!important;background:none!important;border-radius:0!important;overflow:visible!important;display:flex;align-items:center;justify-content:center;margin:0 auto;color:#fff;opacity:.92;transition:opacity .3s,transform .3s}
+.g-load.has-sp>i,.g-load.has-sp>b{display:none!important}
+.g-load.has-sp .ios-sp{width:34px;height:34px}
+.gate.loaded .g-load.has-sp{opacity:0;transform:scale(.8)}
+.st-doing .ios-sp,.ios-sp.st{width:1em;height:1em}
+</style>
+<script>
+(function(){
+'use strict';
+function spin(cls){var s='<svg class="ios-sp'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" aria-hidden="true">';for(var i=0;i<8;i++)s+='<line x1="12" y1="2.8" x2="12" y2="7.4" transform="rotate('+(i*45)+' 12 12)" style="animation-delay:'+(i/8-1).toFixed(3)+'s"/>';return s+'</svg>'}
+window.iosSpin=spin;
+I.stDoing=spin('st');
+function fixGate(){Array.prototype.forEach.call(document.querySelectorAll('.g-load:not(.has-sp)'),function(l){l.classList.add('has-sp');l.insertAdjacentHTML('beforeend',spin())})}
+fixGate();
+var mo=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)if(ms[i].addedNodes.length){fixGate();break}});mo.observe(document.body,{childList:!0,subtree:!0});setTimeout(function(){mo.disconnect()},4e4);
+})();
+</script>
 <script>
 (function(){
 'use strict';
